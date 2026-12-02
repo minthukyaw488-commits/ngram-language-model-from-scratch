@@ -674,3 +674,5 @@ Codex verified the README workflow with a fresh Python 3.12 environment. The pin
 ## GitHub README presentation
 
 The student selected Braindecode as a reference for repository presentation. Codex reorganized the README around an overview, navigation, measured results, the interactive demo, reproducibility, and source locations. Badges identify the Python version, dataset release, and verified unit test results. Both reproduction command blocks retain the Stage 11.3 commands. Existing source, assets, frozen results, and repository paths provide the linked material.
+
+Codex added a separate contributor guide covering issue reports, local testing, frozen experiment records, and the publication privacy policy. The README links to the guide.

@@ -6,7 +6,7 @@
 
 An undergraduate NLP experiment on next-word prediction. Three count-based models share the same training data, vocabulary, and scoring rules. The experiment varies how many preceding tokens each model can use.
 
-[Results](#results) · [Run the demo](#interactive-demo) · [Build the vocabulary](#vocabulary-reconstruction-and-privacy) · [Reproduce the experiment](#reproduce-the-experiment) · [Repository layout](#repository-layout)
+[Results](#results) · [Run the demo](#interactive-demo) · [Build the vocabulary](#vocabulary-reconstruction-and-privacy) · [Reproduce the experiment](#reproduce-the-experiment) · [Repository layout](#repository-layout) · [Contributing](CONTRIBUTING.md)
 
 ## Results
 
