@@ -1,0 +1,5 @@
+bigram_top1_correct,trigram_top1_correct,events,event_fraction
+True,True,3015,0.11398865784499054
+True,False,2122,0.08022684310018903
+False,True,1622,0.06132325141776938
+False,False,19691,0.744461247637051

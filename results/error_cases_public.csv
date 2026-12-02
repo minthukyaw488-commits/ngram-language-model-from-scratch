@@ -1,0 +1,31 @@
+case,group,model,model_context,mapped_reference_token,target_category,context_frequency,reference_ngram_frequency,reference_probability,nll,top1_prediction,top1_correct,top5_correct
+A1,A,Unigram,[],[name withheld],known,210868,2,9.52767341183283e-06,11.56131000317455,<EOS>,False,False
+A1,A,Bigram,"[""<BOS>""]",[name withheld],known,11712,0,8.468540641796822e-07,13.981737454447764,I,False,False
+A1,A,Trigram,"[""<BOS>"", ""<BOS>""]",[name withheld],known,11712,0,8.468540641796822e-07,13.981737454447764,I,False,False
+A2,A,Unigram,[],UN,known,210868,6,2.848821751498274e-05,10.466019976698417,<EOS>,False,False
+A2,A,Bigram,"[""<BOS>""]",UN,known,11712,0,8.468540641796822e-07,13.981737454447764,I,False,False
+A2,A,Trigram,"[""<BOS>"", ""<BOS>""]",UN,known,11712,0,8.468540641796822e-07,13.981737454447764,I,False,False
+A3,A,Unigram,[],[name withheld],known,210868,6,2.848821751498274e-05,10.466019976698417,<EOS>,False,False
+A3,A,Bigram,"[""<BOS>""]",[name withheld],known,11712,0,8.468540641796822e-07,13.981737454447764,I,False,False
+A3,A,Trigram,"[""<BOS>"", ""<BOS>""]",[name withheld],known,11712,0,8.468540641796822e-07,13.981737454447764,I,False,False
+B1,B,Unigram,[],Google,known,210868,6,2.848821751498274e-05,10.466019976698417,<EOS>,False,False
+B1,B,Bigram,"[""if""]",Google,known,433,0,1.8888951852061732e-05,10.876933364911341,you,False,False
+B1,B,Trigram,"[""What"", ""if""]",Google,known,0,0,0.00010372368011617053,9.17378011666438,<UNK>,False,False
+B2,B,Unigram,[],Google,known,210868,6,2.848821751498274e-05,10.466019976698417,<EOS>,False,False
+B2,B,Bigram,"[""if""]",Google,known,433,0,1.8888951852061732e-05,10.876933364911341,you,False,False
+B2,B,Trigram,"[""What"", ""if""]",Google,known,0,0,0.00010372368011617053,9.17378011666438,<UNK>,False,False
+B3,B,Unigram,[],Microsoft,known,210868,4,1.9007945463407783e-05,10.870653483927056,<EOS>,False,False
+B3,B,Bigram,"[""via""]",Microsoft,known,15,0,8.975854950184006e-05,9.318387276059315,the,False,False
+B3,B,Trigram,"[""["", ""via""]",Microsoft,known,0,0,0.00010372368011617053,9.17378011666438,<UNK>,False,False
+C1,C,Unigram,[],a,known,210868,3542,0.016789609204699504,4.086995083643046,<EOS>,False,False
+C1,C,Bigram,"[""just""]",a,known,348,16,0.036025291960126916,3.323534032753905,a,True,True
+C1,C,Trigram,"[""else"", ""just""]",a,known,0,0,0.00010372368011617053,9.17378011666438,<UNK>,False,False
+C2,C,Unigram,[],a,known,210868,3542,0.016789609204699504,4.086995083643046,<EOS>,False,False
+C2,C,Bigram,"[""is""]",a,known,2103,211,0.09593936555712669,2.3440388958430853,a,True,True
+C2,C,Trigram,"[""Google"", ""is""]",a,known,1,0,0.0001026588645929576,9.184099060770954,more,False,False
+D1,D,Unigram,[],<UNK>,unk,210868,10032,0.04755309201206023,3.0459084655631212,<EOS>,False,True
+D1,D,Bigram,"[""post""]",<UNK>,unk,23,1,0.00845825307763169,4.772612618692126,",",False,True
+D1,D,Trigram,"[""<UNK>"", ""post""]",<UNK>,unk,0,0,0.00010372368011617053,9.17378011666438,<UNK>,True,True
+D2,D,Unigram,[],course,known,210868,34,0.0001612120262370321,8.73279012622643,<EOS>,False,False
+D2,D,Bigram,"[""of""]",course,known,3535,14,0.003858005568085124,5.557604921242739,the,False,False
+D2,D,Trigram,"["","", ""of""]",course,known,14,5,0.045376324608278236,3.092764794354272,course,True,True

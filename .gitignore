@@ -1,0 +1,17 @@
+/data/
+*.conllu
+*.conllu.gz
+vocab.json
+vocab_candidates/
+*_model.json
+.repro/
+error_examples.csv
+*.jsonl.gz
+.venv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+.env
+.env.*
+.streamlit/secrets.toml

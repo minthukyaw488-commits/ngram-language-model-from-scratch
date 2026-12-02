@@ -1,0 +1,33 @@
+{
+  "dataset": "UD English EWT v2.15",
+  "models": [
+    "Unigram",
+    "Bigram",
+    "Trigram"
+  ],
+  "training_policy": "deduplicated primary training for both test tracks",
+  "training_sentences": 11712,
+  "training_targets": 210868,
+  "saved_vocabulary_size": 9642,
+  "prediction_vocabulary_size": 9641,
+  "min_freq": 2,
+  "shared_alpha": 0.01,
+  "selection_source": "primary non-overlapping validation",
+  "selection_rule": "minimum equally weighted mean validation NLL across orders, then smaller alpha",
+  "selection_mean_nll": 6.391927607475697,
+  "smoothing": "add-alpha",
+  "evaluation": "teacher forcing",
+  "primary_metric": "perplexity",
+  "tokenization": "CoNLL-U integer-ID FORM",
+  "boundaries": "one EOS target per sentence; BOS used only for context padding",
+  "top_k_ties": "ascending token ID",
+  "primary_test_policy": "Stage 4 non-overlap filter against all official train/dev and earlier test records",
+  "secondary_test_policy": "all official test records, same frozen primary-trained models",
+  "filter_accounting_order": [
+    "earlier source document ID",
+    "earlier exact token sequence",
+    "earlier normalized text",
+    "within-test exact token sequence",
+    "within-test normalized text"
+  ]
+}

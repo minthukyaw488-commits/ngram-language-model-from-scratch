@@ -1,0 +1,235 @@
+{
+  "configuration_sha256": "caadefca82534ca0aec5cc1628f5cdb5b4e49a0949ab33a3e0e656fa06fbda00",
+  "test_data_sha256": "0612e45914359e4b36d187ef2bfeaf66fc8933210925be985c5fbf6a9e311036",
+  "alpha": 0.01,
+  "primary_subset": {
+    "sentences": 1898,
+    "word_tokens": 24552,
+    "eos_tokens": 1898,
+    "targets": 26450,
+    "unknown_word_tokens": 2907,
+    "unknown_word_rate": 0.1184017595307918
+  },
+  "official_subset": {
+    "sentences": 2077,
+    "word_tokens": 25094,
+    "eos_tokens": 2077,
+    "targets": 27171,
+    "unknown_word_tokens": 3015,
+    "unknown_word_rate": 0.12014824260779469
+  },
+  "removed_records": 179,
+  "removal_breakdown": [
+    {
+      "matched_split": "train",
+      "reason": "source_document_id",
+      "records": 0
+    },
+    {
+      "matched_split": "dev",
+      "reason": "source_document_id",
+      "records": 0
+    },
+    {
+      "matched_split": "train",
+      "reason": "exact_token_sequence",
+      "records": 94
+    },
+    {
+      "matched_split": "dev",
+      "reason": "exact_token_sequence",
+      "records": 21
+    },
+    {
+      "matched_split": "test",
+      "reason": "exact_token_sequence",
+      "records": 51
+    },
+    {
+      "matched_split": "train",
+      "reason": "normalized_text",
+      "records": 11
+    },
+    {
+      "matched_split": "dev",
+      "reason": "normalized_text",
+      "records": 2
+    },
+    {
+      "matched_split": "test",
+      "reason": "normalized_text",
+      "records": 0
+    }
+  ],
+  "primary": [
+    {
+      "evaluation_track": "primary_nonoverlapping_test",
+      "model": "Unigram",
+      "order": 1,
+      "alpha": 0.01,
+      "targets": 26450,
+      "total_nll": 158571.40867550758,
+      "mean_nll": 5.995138324215787,
+      "perplexity": 401.472213479384,
+      "top1_correct": 1898,
+      "top1_accuracy": 0.07175803402646502,
+      "top5_correct": 7556,
+      "top5_accuracy": 0.2856710775047259,
+      "unseen_contexts": 0,
+      "unseen_context_rate": 0.0,
+      "unseen_ngrams": 0,
+      "unseen_ngram_rate": 0.0,
+      "target_sequence_sha256": "427fade281d6df3344cad0969b47d44e77bb5a9d93907a7b2fa0a33d011ccd7c"
+    },
+    {
+      "evaluation_track": "primary_nonoverlapping_test",
+      "model": "Bigram",
+      "order": 2,
+      "alpha": 0.01,
+      "targets": 26450,
+      "total_nll": 151168.83995607725,
+      "mean_nll": 5.715268051269462,
+      "perplexity": 303.46553673051545,
+      "top1_correct": 5137,
+      "top1_accuracy": 0.1942155009451796,
+      "top5_correct": 10591,
+      "top5_accuracy": 0.40041587901701325,
+      "unseen_contexts": 0,
+      "unseen_context_rate": 0.0,
+      "unseen_ngrams": 7128,
+      "unseen_ngram_rate": 0.26948960302457464,
+      "target_sequence_sha256": "427fade281d6df3344cad0969b47d44e77bb5a9d93907a7b2fa0a33d011ccd7c"
+    },
+    {
+      "evaluation_track": "primary_nonoverlapping_test",
+      "model": "Trigram",
+      "order": 3,
+      "alpha": 0.01,
+      "targets": 26450,
+      "total_nll": 193144.84502914446,
+      "mean_nll": 7.3022625719903385,
+      "perplexity": 1483.653004596631,
+      "top1_correct": 4637,
+      "top1_accuracy": 0.1753119092627599,
+      "top5_correct": 8603,
+      "top5_accuracy": 0.32525519848771267,
+      "unseen_contexts": 7008,
+      "unseen_context_rate": 0.26495274102079397,
+      "unseen_ngrams": 16556,
+      "unseen_ngram_rate": 0.6259357277882798,
+      "target_sequence_sha256": "427fade281d6df3344cad0969b47d44e77bb5a9d93907a7b2fa0a33d011ccd7c"
+    }
+  ],
+  "secondary_official": [
+    {
+      "evaluation_track": "secondary_full_official_test_same_frozen_models",
+      "model": "Unigram",
+      "order": 1,
+      "alpha": 0.01,
+      "targets": 27171,
+      "total_nll": 162500.0427515702,
+      "mean_nll": 5.980642698155026,
+      "perplexity": 395.6945986383402,
+      "top1_correct": 2077,
+      "top1_accuracy": 0.07644179456037688,
+      "top5_correct": 7903,
+      "top5_accuracy": 0.29086158036141474,
+      "unseen_contexts": 0,
+      "unseen_context_rate": 0.0,
+      "unseen_ngrams": 0,
+      "unseen_ngram_rate": 0.0,
+      "target_sequence_sha256": "893d4c8795ef18395a273e6742ea86024c9704b6b9a879b85325264ab2b742a4"
+    },
+    {
+      "evaluation_track": "secondary_full_official_test_same_frozen_models",
+      "model": "Bigram",
+      "order": 2,
+      "alpha": 0.01,
+      "targets": 27171,
+      "total_nll": 154665.71608325196,
+      "mean_nll": 5.692308567342091,
+      "perplexity": 296.5775000769672,
+      "top1_correct": 5272,
+      "top1_accuracy": 0.1940304000588863,
+      "top5_correct": 10964,
+      "top5_accuracy": 0.40351845717860957,
+      "unseen_contexts": 0,
+      "unseen_context_rate": 0.0,
+      "unseen_ngrams": 7223,
+      "unseen_ngram_rate": 0.26583489750101214,
+      "target_sequence_sha256": "893d4c8795ef18395a273e6742ea86024c9704b6b9a879b85325264ab2b742a4"
+    },
+    {
+      "evaluation_track": "secondary_full_official_test_same_frozen_models",
+      "model": "Trigram",
+      "order": 3,
+      "alpha": 0.01,
+      "targets": 27171,
+      "total_nll": 197262.5616533555,
+      "mean_nll": 7.260040545189926,
+      "perplexity": 1422.3142040316527,
+      "top1_correct": 4846,
+      "top1_accuracy": 0.17835191932575173,
+      "top5_correct": 8992,
+      "top5_accuracy": 0.33094107688344193,
+      "unseen_contexts": 7094,
+      "unseen_context_rate": 0.26108718854661217,
+      "unseen_ngrams": 16759,
+      "unseen_ngram_rate": 0.6167973206727762,
+      "target_sequence_sha256": "893d4c8795ef18395a273e6742ea86024c9704b6b9a879b85325264ab2b742a4"
+    }
+  ],
+  "validation_to_primary_test": [
+    {
+      "model": "Unigram",
+      "validation_perplexity": 422.44519344408974,
+      "primary_test_perplexity": 401.472213479384,
+      "test_minus_validation": -20.972979964705758,
+      "relative_perplexity_change": -0.049646629409411225
+    },
+    {
+      "model": "Bigram",
+      "validation_perplexity": 321.6516744714606,
+      "primary_test_perplexity": 303.46553673051545,
+      "test_minus_validation": -18.186137740945128,
+      "relative_perplexity_change": -0.05653985097645975
+    },
+    {
+      "model": "Trigram",
+      "validation_perplexity": 1565.9593212172942,
+      "primary_test_perplexity": 1483.653004596631,
+      "test_minus_validation": -82.30631662066321,
+      "relative_perplexity_change": -0.052559677320789255
+    }
+  ],
+  "adjacent_model_changes": {
+    "validation": [
+      {
+        "reference_model": "Unigram",
+        "compared_model": "Bigram",
+        "perplexity_difference": -100.79351897262916,
+        "relative_perplexity_change": -0.23859549247296408
+      },
+      {
+        "reference_model": "Bigram",
+        "compared_model": "Trigram",
+        "perplexity_difference": 1244.3076467458336,
+        "relative_perplexity_change": 3.868494229947615
+      }
+    ],
+    "primary_test": [
+      {
+        "reference_model": "Unigram",
+        "compared_model": "Bigram",
+        "perplexity_difference": -98.00667674886853,
+        "relative_perplexity_change": -0.24411820658642236
+      },
+      {
+        "reference_model": "Bigram",
+        "compared_model": "Trigram",
+        "perplexity_difference": 1180.1874678661156,
+        "relative_perplexity_change": 3.88903293791199
+      }
+    ]
+  }
+}

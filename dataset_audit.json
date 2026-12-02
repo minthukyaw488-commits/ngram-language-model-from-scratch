@@ -1,0 +1,309 @@
+{
+  "splits": {
+    "train": {
+      "sentences": 12544,
+      "word_rows": 204579,
+      "surface_tokens": 201964,
+      "multiword_token_rows": 2614,
+      "empty_node_rows": 37,
+      "blank_cells": 0,
+      "sentences_without_word_rows": 0,
+      "sentences_without_id": 0,
+      "sentences_without_text": 0,
+      "document_markers": 540,
+      "sha256": "a049fc40822e21593ff89ccd0a4b081443f09fae71b61f813c624aa598f6c566",
+      "underscore_cells_by_row_type": {
+        "word": {
+          "ID": 0,
+          "FORM": 5,
+          "LEMMA": 135,
+          "UPOS": 0,
+          "XPOS": 0,
+          "FEATS": 64458,
+          "HEAD": 0,
+          "DEPREL": 0,
+          "DEPS": 0,
+          "MISC": 174005
+        },
+        "multiword_token": {
+          "ID": 0,
+          "FORM": 0,
+          "LEMMA": 2614,
+          "UPOS": 2614,
+          "XPOS": 2614,
+          "FEATS": 2614,
+          "HEAD": 2614,
+          "DEPREL": 2614,
+          "DEPS": 2614,
+          "MISC": 2564
+        },
+        "empty_node": {
+          "ID": 0,
+          "FORM": 7,
+          "LEMMA": 0,
+          "UPOS": 0,
+          "XPOS": 0,
+          "FEATS": 0,
+          "HEAD": 37,
+          "DEPREL": 37,
+          "DEPS": 0,
+          "MISC": 1
+        }
+      },
+      "within_split_repeats": {
+        "exact_text": {
+          "repeated_keys": 425,
+          "extra_occurrences": 809
+        },
+        "normalized_text": {
+          "repeated_keys": 427,
+          "extra_occurrences": 831
+        },
+        "word_forms": {
+          "repeated_keys": 426,
+          "extra_occurrences": 810
+        },
+        "sentence_id": {
+          "repeated_keys": 0,
+          "extra_occurrences": 0
+        },
+        "document_id": {
+          "repeated_keys": 0,
+          "extra_occurrences": 0
+        }
+      }
+    },
+    "dev": {
+      "sentences": 2001,
+      "word_rows": 25149,
+      "surface_tokens": 24789,
+      "multiword_token_rows": 359,
+      "empty_node_rows": 4,
+      "blank_cells": 0,
+      "sentences_without_word_rows": 0,
+      "sentences_without_id": 0,
+      "sentences_without_text": 0,
+      "document_markers": 318,
+      "sha256": "14a82ce2c4c4648c3e7c4efc76872c85c5f4c39643fcb7f9c91a45a58157a270",
+      "underscore_cells_by_row_type": {
+        "word": {
+          "ID": 0,
+          "FORM": 0,
+          "LEMMA": 26,
+          "UPOS": 0,
+          "XPOS": 0,
+          "FEATS": 7822,
+          "HEAD": 0,
+          "DEPREL": 0,
+          "DEPS": 0,
+          "MISC": 21090
+        },
+        "multiword_token": {
+          "ID": 0,
+          "FORM": 0,
+          "LEMMA": 359,
+          "UPOS": 359,
+          "XPOS": 359,
+          "FEATS": 359,
+          "HEAD": 359,
+          "DEPREL": 359,
+          "DEPS": 359,
+          "MISC": 351
+        },
+        "empty_node": {
+          "ID": 0,
+          "FORM": 1,
+          "LEMMA": 0,
+          "UPOS": 0,
+          "XPOS": 0,
+          "FEATS": 0,
+          "HEAD": 4,
+          "DEPREL": 4,
+          "DEPS": 0,
+          "MISC": 0
+        }
+      },
+      "within_split_repeats": {
+        "exact_text": {
+          "repeated_keys": 45,
+          "extra_occurrences": 88
+        },
+        "normalized_text": {
+          "repeated_keys": 45,
+          "extra_occurrences": 92
+        },
+        "word_forms": {
+          "repeated_keys": 45,
+          "extra_occurrences": 88
+        },
+        "sentence_id": {
+          "repeated_keys": 0,
+          "extra_occurrences": 0
+        },
+        "document_id": {
+          "repeated_keys": 0,
+          "extra_occurrences": 0
+        }
+      }
+    },
+    "test": {
+      "sentences": 2077,
+      "word_rows": 25094,
+      "surface_tokens": 24740,
+      "multiword_token_rows": 354,
+      "empty_node_rows": 2,
+      "blank_cells": 0,
+      "sentences_without_word_rows": 0,
+      "sentences_without_id": 0,
+      "sentences_without_text": 0,
+      "document_markers": 316,
+      "sha256": "0612e45914359e4b36d187ef2bfeaf66fc8933210925be985c5fbf6a9e311036",
+      "underscore_cells_by_row_type": {
+        "word": {
+          "ID": 0,
+          "FORM": 0,
+          "LEMMA": 15,
+          "UPOS": 0,
+          "XPOS": 0,
+          "FEATS": 7790,
+          "HEAD": 0,
+          "DEPREL": 0,
+          "DEPS": 0,
+          "MISC": 21087
+        },
+        "multiword_token": {
+          "ID": 0,
+          "FORM": 0,
+          "LEMMA": 354,
+          "UPOS": 354,
+          "XPOS": 354,
+          "FEATS": 354,
+          "HEAD": 354,
+          "DEPREL": 354,
+          "DEPS": 354,
+          "MISC": 347
+        },
+        "empty_node": {
+          "ID": 0,
+          "FORM": 0,
+          "LEMMA": 0,
+          "UPOS": 0,
+          "XPOS": 0,
+          "FEATS": 0,
+          "HEAD": 2,
+          "DEPREL": 2,
+          "DEPS": 0,
+          "MISC": 1
+        }
+      },
+      "within_split_repeats": {
+        "exact_text": {
+          "repeated_keys": 56,
+          "extra_occurrences": 106
+        },
+        "normalized_text": {
+          "repeated_keys": 58,
+          "extra_occurrences": 112
+        },
+        "word_forms": {
+          "repeated_keys": 56,
+          "extra_occurrences": 106
+        },
+        "sentence_id": {
+          "repeated_keys": 0,
+          "extra_occurrences": 0
+        },
+        "document_id": {
+          "repeated_keys": 0,
+          "extra_occurrences": 0
+        }
+      }
+    }
+  },
+  "cross_split_overlap": {
+    "train_vs_dev": {
+      "exact_text": {
+        "shared_keys": 35,
+        "left_occurrences": 237,
+        "right_occurrences": 67
+      },
+      "normalized_text": {
+        "shared_keys": 38,
+        "left_occurrences": 253,
+        "right_occurrences": 71
+      },
+      "word_forms": {
+        "shared_keys": 36,
+        "left_occurrences": 238,
+        "right_occurrences": 68,
+        "shared_keys_with_at_least_five_word_rows": 5
+      },
+      "sentence_id": {
+        "shared_keys": 0,
+        "left_occurrences": 0,
+        "right_occurrences": 0
+      },
+      "document_id": {
+        "shared_keys": 0,
+        "left_occurrences": 0,
+        "right_occurrences": 0
+      }
+    },
+    "train_vs_test": {
+      "exact_text": {
+        "shared_keys": 46,
+        "left_occurrences": 246,
+        "right_occurrences": 93
+      },
+      "normalized_text": {
+        "shared_keys": 52,
+        "left_occurrences": 287,
+        "right_occurrences": 104
+      },
+      "word_forms": {
+        "shared_keys": 47,
+        "left_occurrences": 251,
+        "right_occurrences": 94,
+        "shared_keys_with_at_least_five_word_rows": 3
+      },
+      "sentence_id": {
+        "shared_keys": 0,
+        "left_occurrences": 0,
+        "right_occurrences": 0
+      },
+      "document_id": {
+        "shared_keys": 0,
+        "left_occurrences": 0,
+        "right_occurrences": 0
+      }
+    },
+    "dev_vs_test": {
+      "exact_text": {
+        "shared_keys": 27,
+        "left_occurrences": 77,
+        "right_occurrences": 73
+      },
+      "normalized_text": {
+        "shared_keys": 29,
+        "left_occurrences": 87,
+        "right_occurrences": 77
+      },
+      "word_forms": {
+        "shared_keys": 27,
+        "left_occurrences": 77,
+        "right_occurrences": 73,
+        "shared_keys_with_at_least_five_word_rows": 1
+      },
+      "sentence_id": {
+        "shared_keys": 0,
+        "left_occurrences": 0,
+        "right_occurrences": 0
+      },
+      "document_id": {
+        "shared_keys": 0,
+        "left_occurrences": 0,
+        "right_occurrences": 0
+      }
+    }
+  }
+}
