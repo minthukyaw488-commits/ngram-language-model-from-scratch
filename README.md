@@ -1,52 +1,40 @@
-# From Scratch: N-gram Language Modeling for Next-word Prediction
+# N-gram Language Modeling from Scratch
 
-How does using zero, one, or two preceding tokens affect next-token prediction? This undergraduate project implements Unigram, Bigram, and Trigram language models with Python's standard library. It combines sparse count tables, a controlled comparison on UD English EWT v2.15, ten held-out error cases, and a local Streamlit demo.
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-356A99?style=flat-square)](#vocabulary-reconstruction-and-privacy)
+[![UD English EWT v2.15](https://img.shields.io/badge/UD_English_EWT-v2.15-287D72?style=flat-square)](DATA_ATTRIBUTION.md)
+[![64 unit tests passed](https://img.shields.io/badge/Unit_tests-64_passed-348456?style=flat-square)](reports/reproducibility.md#stage-113-clean-readme-verification)
 
-## Main results
+An undergraduate NLP experiment on next-word prediction. Three count-based models share the same training data, vocabulary, and scoring rules. The experiment varies how many preceding tokens each model can use.
 
-All models scored the same 26,450 primary test targets with validation-selected add-alpha smoothing at **α = 0.01**. Lower perplexity is better. The accuracy columns show the share of vocabulary-mapped reference tokens in the indicated ranks.
+[Results](#results) · [Run the demo](#interactive-demo) · [Build the vocabulary](#vocabulary-reconstruction-and-privacy) · [Reproduce the experiment](#reproduce-the-experiment) · [Repository layout](#repository-layout)
 
-| Model | History | Validation PPL | Primary test PPL | Test top-1 | Test top-5 |
+## Results
+
+Bigram achieved the lowest primary test perplexity at **303.47**, a **24.41% reduction** from the Unigram baseline. All three models scored the same 26,450 held-out targets with shared add-alpha smoothing at **α = 0.01**, selected on validation.
+
+| Model | Previous tokens | Validation PPL | Primary test PPL ↓ | Test top-1 ↑ | Test top-5 ↑ |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Unigram (A) | 0 | 422.45 | 401.47 | 7.18% | 28.57% |
-| Bigram (B) | 1 | 321.65 | **303.47** | **19.42%** | **40.04%** |
-| Trigram (C) | 2 | 1,565.96 | 1,483.65 | 17.53% | 32.53% |
+| Unigram | 0 | 422.45 | 401.47 | 7.18% | 28.57% |
+| **Bigram** | **1** | **321.65** | **303.47** | **19.42%** | **40.04%** |
+| Trigram | 2 | 1,565.96 | 1,483.65 | 17.53% | 32.53% |
 
-![Primary test perplexity for the three models](results/figures/06_test_primary_perplexity.png)
+Lower perplexity indicates higher average probability on the reference targets. Accuracy uses the vocabulary-mapped targets. The Trigram encountered unseen two-token contexts on 26.50% of test targets, and 66,169 of its 89,746 training contexts occurred once. These observations describe sparsity in this experiment. [Full comparison CSV](results/final_model_comparison.csv) · [Perplexity figure](results/figures/06_test_primary_perplexity.png) · [Experimental analysis](reports/experimental_analysis.md)
 
-Bigram had 24.41% lower test perplexity than Unigram. Trigram had 388.90% higher perplexity than Bigram and encountered unseen two-token contexts on 26.50% of test targets. Of 89,746 training Trigram contexts, 66,169 occurred once. The shared alpha was chosen by minimizing equally weighted mean validation negative log likelihood across orders over 0.0001, 0.001, 0.01, 0.1, and 1. Unigram was comparatively insensitive to this choice, while conditional models had much larger changes in perplexity. [Full precision comparison](results/final_model_comparison.csv) · [Validation sweep](results/validation_sweep.csv) · [Sensitivity figure](results/figures/02_smoothing_sensitivity.png) · [Analysis](reports/experimental_analysis.md)
+The secondary comparison used the same models on all 27,171 official test targets. Perplexity was 395.69 for Unigram, 296.58 for Bigram, and 1,422.31 for Trigram on that separate target set. [Official-test results](results/test_official.csv)
 
-The secondary overlap-sensitivity run scored 27,171 targets from the full official test split with the same deduplicated-training models. Its Unigram, Bigram, and Trigram perplexities were 395.69, 296.58, and 1,422.31 on that distinct target set. [Official-test results](results/test_official.csv)
+## Interactive demo
 
-## Dataset, vocabulary, and model
+Enter a sentence prefix such as `I want to learn` to compare the top five predictions from all three models. The app displays the tokenized prefix, mapped vocabulary tokens, context counts, and candidate probabilities.
 
-UD English EWT contains annotated English web text from blogs, newsgroups, email, reviews, and Yahoo! Answers. The CoNLL-U reader keeps case and punctuation in integer-ID `FORM` rows and skips range rows and decimal empty nodes. Official split assignments are preserved. Training keeps the first exact token sequence. Before UNK mapping, primary evaluation drops repeats and screens against earlier official splits using known source document IDs, exact tokens, and normalized text. The primary train, validation, and test sets contain 11,712, 1,870, and 1,898 sentences, respectively. Train fits counts and the vocabulary, validation chooses alpha, and the held-out test measures the locked experiment. [Data attribution](DATA_ATTRIBUTION.md) · [Official CoNLL-U format](https://universaldependencies.org/format.html)
+![Streamlit next-word demo comparing Unigram, Bigram, and Trigram after I want to learn](assets/demo_desktop.png)
 
-The train-only threshold is two. The canonical JSON stores 9,642 entries, of which 9,641 are prediction targets. IDs 0, 1, and 2 represent `<UNK>`, `<BOS>`, and `<EOS>`. Other entries are sorted by Unicode code point. Each sentence adds one EOS target and resets its context. BOS pads contexts only. PAD is absent. Validation has 2,731 unknowns among 24,807 lexical tokens (11.01%).
-
-| Example | Tokens | Target IDs, including EOS |
-| --- | --- | --- |
-| `I can't go.` | `I ca n't go .` | `1532 3972 6931 5689 51 2` |
-| `The quokka danced.` | `The quokka danced .` | `2889 0 0 51 2` |
-| `Well-known dogs bark.` | `Well - known dogs bark .` | `3109 44 6377 4907 0 51 2` |
-
-For history *h* and target *w*, the smoothed probability is **(c(h, w) + α) / (c(h) + αV)**, where *V* is the prediction vocabulary size. Unigram uses an empty history and global frequencies. Bigram and Trigram count successors for one- and two-token histories using dictionaries and `Counter`. A zero-count history with positive alpha yields a uniform distribution. Under teacher forcing, histories use the observed reference tokens. Perplexity is the exponential of average reference negative log probability. For the context-length comparison, the tokenizer, training data, vocabulary, smoothing coefficient, split and targets remain fixed. Ranking ties use ascending token ID. [N-gram background](https://web.stanford.edu/~jurafsky/slp3/3.pdf)
-
-## Errors and interactive demo
-
-After `else just`, Bigram correctly predicts `a`; Trigram has an unseen history. After `, of`, Trigram correctly predicts `course` because that phrase occurred in five of 14 matching histories. A uniform Trigram context may rank UNK first by ID. The ten selected cases illustrate individual outcomes. [Error analysis](reports/error_analysis.md)
-
-The app shows both raw-tokenized and vocabulary-mapped input, history counts, and five candidates per model. For the five original prefixes, see the [demo examples](reports/demo_examples.md) and [full probability CSV](results/demo_predictions.csv). The examples are a functional demonstration outside the test benchmark.
-
-![Local Streamlit demo for the prefix I want to learn](assets/demo_desktop.png)
-
-[Mobile screenshot](assets/demo_mobile.png) · [Input and demo guide](reports/demo_setup.md)
+Create the local artifacts using the [vocabulary setup](#vocabulary-reconstruction-and-privacy) and [three model build commands](#reproduce-the-experiment). Then launch the app with `python -B -m streamlit run app.py`. [Open the local demo](http://127.0.0.1:8501) · [Mobile screenshot](assets/demo_mobile.png) · [Five demonstration inputs](reports/demo_examples.md) · [Demo guide](reports/demo_setup.md)
 
 ## Vocabulary Reconstruction and Privacy
 
-Build the vocabulary locally in a fresh checkout with Python 3.12 and internet access for package installation and the pinned UD English EWT v2.15 download. The original `vocab.json` and model JSONs contain historical contact tokens from the corpus, so the public repository excludes these files. The checksum verifies the exact local vocabulary, including the original token IDs. The professor’s acceptance of local reconstruction as a substitute for committing the artifact is pending. [Privacy audit](reports/privacy_audit.md)
+Use Python 3.12 and internet access to install dependencies and download the pinned UD English EWT v2.15 release. The public repository omits `vocab.json` and generated model JSONs because they contain historical contact tokens from the corpus. The local build uses only deduplicated training data for token counts, keeps tokens with `min_freq = 2`, and assigns IDs deterministically. It produces **9,642 saved entries** and **9,641 prediction entries**, preserving the original token IDs. The SHA-256 check below verifies the exact bytes. [Privacy audit](reports/privacy_audit.md)
 
-The builder reads case-sensitive integer-ID CoNLL-U `FORM` tokens and retains the first occurrence of each exact training token sequence. From that deduplicated training split, it keeps ordinary tokens with `min_freq = 2` and assigns their IDs in Unicode sort order after the reserved IDs. The result has **9,642 saved entries** and **9,641 prediction entries**. BOS is used for context only. The expected SHA-256 is `0ba48b692417992a94e4a4fbb53590536fb265d9512861f99e5bf77ce9418138`.
+**Expected SHA-256** `0ba48b692417992a94e4a4fbb53590536fb265d9512861f99e5bf77ce9418138`
 
 ```sh
 python3.12 -m venv .venv
@@ -75,7 +63,7 @@ PYVERIFY
 
 ## Reproduce the experiment
 
-Continue in the same activated environment after [building and verifying the vocabulary](#vocabulary-reconstruction-and-privacy). This rebuilds all three trained models from the original training split with the original deduplication policy, then verifies their SHA-256 fingerprints and compares evaluation and demo outputs with the archive. The validation-only selection rule and held-out test tracks use the frozen experimental configuration.
+Keep the same activated environment. These commands rebuild the three models, replay validation and both test tracks, run the tests, and check the frozen fingerprints and reproduced outputs against the archive.
 
 ```sh
 for model in unigram bigram trigram; do
@@ -92,22 +80,43 @@ python -B verify_reproduction.py
 python -B -m streamlit run app.py
 ```
 
-Open [the local demo](http://127.0.0.1:8501). To inspect token IDs separately, run `python -B encode_input.py --text "I can't go." --vocab vocab.json`. Count fitting uses deterministic data and ID order and has no random training step. The explicit Python hash seed is for reproduction. Generated evaluation outputs go to `.repro/results/`. [Verification results and hashes](reports/reproducibility.md)
+The evaluation replay writes to `.repro/results/`. The original evaluation tables remain in `results/`. The count fits use deterministic data and token order. [Verified commands and hashes](reports/reproducibility.md)
 
-## Repository guide
+## Dataset and methods
 
-| Path | Purpose |
+- **Tokenization.** The CoNLL-U reader keeps case and punctuation from integer-ID `FORM` rows. It skips range rows and decimal empty nodes. Training retains the first exact copy of each token sequence. Primary evaluation screens for repeats and cross-split matches using known document IDs, exact token sequences, and normalized text before UNK mapping. The primary train, validation, and test sets contain 11,712, 1,870, and 1,898 sentences, respectively. [Data attribution](DATA_ATTRIBUTION.md) · [CoNLL-U format](https://universaldependencies.org/format.html)
+- **Vocabulary.** IDs 0, 1, and 2 represent `<UNK>`, `<BOS>`, and `<EOS>`. Remaining IDs follow Unicode sort order. Each sentence adds one EOS target. BOS provides left context, and the prediction vocabulary excludes it. Primary validation has 2,731 unknowns among 24,807 lexical tokens (11.01%).
+- **Modeling.** Unigram counts tokens globally. Bigram and Trigram use sparse successor counts for one- and two-token histories. The smoothed probability is **(c(h, w) + α) / (c(h) + αV)** for history *h*, target *w*, and prediction vocabulary size *V*. A zero-count history with positive alpha yields a uniform distribution. Probability ties use ascending token ID. [N-gram background](https://web.stanford.edu/~jurafsky/slp3/3.pdf)
+- **Evaluation.** Teacher forcing provides the observed history. Perplexity is the exponential of the mean negative log probability of the reference tokens. The validation rule minimized equally weighted mean negative log likelihood across orders for α in {0.0001, 0.001, 0.01, 0.1, 1}. [Validation sweep](results/validation_sweep.csv) · [Sensitivity figure](results/figures/02_smoothing_sensitivity.png)
+
+<details>
+<summary>Token-to-ID examples</summary>
+
+| Input | Tokens | Target IDs including EOS |
+| --- | --- | --- |
+| `I can't go.` | `I ca n't go .` | `1532 3972 6931 5689 51 2` |
+| `The quokka danced.` | `The quokka danced .` | `2889 0 0 51 2` |
+| `Well-known dogs bark.` | `Well - known dogs bark .` | `3109 44 6377 4907 0 51 2` |
+
+</details>
+
+## Repository layout
+
+| Location | What to look for |
 | --- | --- |
-| `download_data.py`, `conllu.py`, `preprocessing.py`, `finalize_vocabulary.py` | Pinned data download, parsing, filtering, and vocabulary |
-| `unigram.py`, `bigram.py`, `trigram.py`, `conditional_model.py`, `model_support.py` | Sparse language models, ranking, and JSON I/O |
-| `validate.py`, `evaluate_test.py`, `evaluation.py`, `analyze_errors.py` | Validation, held-out evaluation, and diagnostics |
-| `encode_input.py`, `prediction.py`, `generate_demo.py`, `app.py` | Input encoding, predictions, and Streamlit UI |
-| `results/`, `reports/`, `assets/`, `tests/` | Frozen configuration, results, analysis, screenshots, and verification |
+| `download_data.py`, `conllu.py`, `preprocessing.py`, `finalize_vocabulary.py` | Pinned release download, split policies, and vocabulary construction |
+| `unigram.py`, `bigram.py`, `trigram.py`, `conditional_model.py` | Standard-library count models and JSON serialization |
+| `validate.py`, `evaluate_test.py`, `evaluation.py`, `analyze_errors.py` | Shared evaluation, validation selection, and error analysis |
+| `app.py`, `prediction.py`, `generate_demo.py` | Streamlit app, prediction interface, and demo export |
+| `tests/` | Probability, preprocessing, evaluation, and app tests |
+| `results/` | Frozen configuration, metrics, and figures |
+| `reports/` | Analysis, examples, privacy review, and reproduction record |
+| `assets/` | Desktop and mobile screenshots |
 
-## Scope and credits
+## Limitations and credits
 
-The evidence is specific to one modest-sized treebank, one vocabulary, and add-alpha smoothing. Pooled UNK hits obscure exact word identity. Raw interactive tokenization approximates CoNLL-U, and teacher-forced test metrics measure prediction with true preceding tokens. The split checks can miss paraphrases and source variants. Larger corpora, interpolation, backoff, and Kneser–Ney smoothing are possible future comparisons. [Limitations](reports/limitations.md)
+The comparison uses one treebank and add-alpha smoothing. UNK pooling loses exact word identity. Raw interactive tokenization approximates CoNLL-U, and teacher-forced scoring supplies the true preceding tokens. The overlap checks can miss paraphrases and source variants. [Limitations](reports/limitations.md) · [Ten held-out error cases](reports/error_analysis.md)
 
-The student supplied the research objective, experimental constraints, approvals, and five original demo inputs. Codex assisted with implementation, debugging, planning, verification, and writing. The stage log distinguishes these contributions. [Changes and AI disclosure](changes.md) · [Submission checklist](reports/submission_checklist.md)
+The student supplied the objective, experimental constraints, approvals, and five demonstration inputs. Codex assisted with implementation, debugging, planning, verification, and documentation. Professor acceptance of the local vocabulary rebuild for course submission remains pending. [Change log and AI disclosure](changes.md) · [Submission checklist](reports/submission_checklist.md)
 
-Data sources and terms appear in [DATA_ATTRIBUTION.md](DATA_ATTRIBUTION.md). The included [MIT text](LICENSE) is the proposed software license for release, pending confirmation by the copyright holder. See the [third-party notices](THIRD_PARTY_NOTICES.md) for dependency and font terms.
+The project uses **UD English EWT v2.15**. Its annotation and database rights are CC BY-SA 4.0. See the attribution file for the underlying text terms and citation. The project software’s proposed MIT license is pending rights-holder confirmation. [Dataset and citation](DATA_ATTRIBUTION.md) · [Software license proposal](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)

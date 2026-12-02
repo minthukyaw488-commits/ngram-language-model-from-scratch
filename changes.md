@@ -670,3 +670,7 @@ Codex updated the publication documentation and regenerated the ZIP. All 64 test
 The student approved byte-identical local vocabulary reconstruction for the public repository and reserved approval to push. Professor acceptance of the proposed submission method is pending. Codex added a dedicated README section with the exact commands, vocabulary sizes, and frozen fingerprint, strengthened the exclusions for generated research artifacts, and prepared the GitHub commands.
 
 Codex verified the README workflow with a fresh Python 3.12 environment. The pinned data download, vocabulary rebuild, and three model builds reproduced the original artifacts. The evaluation outputs matched the archive and all 64 tests passed. A local audit commit used the screened publication tree, and the ZIP was checked separately. The existing research files, vocabulary IDs, and metrics retained their original bytes. The rebuild served reproducibility verification.
+
+## GitHub README presentation
+
+The student selected Braindecode as a reference for repository presentation. Codex reorganized the README around an overview, navigation, measured results, the interactive demo, reproducibility, and source locations. Badges identify the Python version, dataset release, and verified unit test results. Both reproduction command blocks retain the Stage 11.3 commands. Existing source, assets, frozen results, and repository paths provide the linked material.
