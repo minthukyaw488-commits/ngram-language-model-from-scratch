@@ -6,11 +6,11 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from bigram import BigramLanguageModel
-from evaluation import collect_evaluation
-from preprocessing import EOS_ID, SPECIAL_TOKENS, read_nonoverlapping_evaluation_sentences
-from trigram import TrigramLanguageModel
-from unigram import UnigramLanguageModel
+from ngram_lm.bigram import BigramLanguageModel
+from ngram_lm.evaluation import collect_evaluation
+from ngram_lm.preprocessing import EOS_ID, SPECIAL_TOKENS, read_nonoverlapping_evaluation_sentences
+from ngram_lm.trigram import TrigramLanguageModel
+from ngram_lm.unigram import UnigramLanguageModel
 
 
 def sentence(word, text=None, document=None):

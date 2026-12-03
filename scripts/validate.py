@@ -8,22 +8,15 @@ import json
 from math import fsum
 from pathlib import Path
 
-from bigram import BigramLanguageModel
-from evaluation import collect_evaluation
-from model_support import read_model_json
-from preprocessing import DATA_DIR, load_vocabulary, read_nonoverlapping_evaluation_sentences
-from trigram import TrigramLanguageModel
-from unigram import UnigramLanguageModel
+from ngram_lm.evaluation import collect_evaluation
+from ngram_lm.experiment import MODELS
+from ngram_lm.model_support import read_model_json
+from ngram_lm.paths import PROJECT_DIR, REPLAY_RESULTS
+from ngram_lm.preprocessing import DATA_DIR, load_vocabulary, read_nonoverlapping_evaluation_sentences
 
 
-MODELS = (
-    ("Unigram", UnigramLanguageModel),
-    ("Bigram", BigramLanguageModel),
-    ("Trigram", TrigramLanguageModel),
-)
 ALPHAS = (0.0001, 0.001, 0.01, 0.1, 1.0)
 BASELINE_ALPHA = 0.1
-PROJECT_DIR = Path(__file__).resolve().parent
 GROUP_METRICS = ("mean_nll", "perplexity", "top1_accuracy", "unseen_ngram_rate")
 
 
@@ -128,7 +121,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=DATA_DIR)
     parser.add_argument("--model-dir", type=Path, default=PROJECT_DIR)
-    parser.add_argument("--results-dir", type=Path, default=PROJECT_DIR / "results")
+    parser.add_argument("--results-dir", type=Path, default=REPLAY_RESULTS)
     args = parser.parse_args()
     summary = run_validation(args.data_dir, args.model_dir, args.results_dir)
     print(json.dumps({"selected_shared_alpha": summary["selected_shared_alpha"], "validation_targets": summary["validation_targets"]}))

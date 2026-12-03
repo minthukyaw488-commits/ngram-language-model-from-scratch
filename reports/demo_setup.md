@@ -14,6 +14,10 @@ Open `http://127.0.0.1:8501`. The repository's `.streamlit/config.toml` binds th
 
 The app reads `vocab.json`, `unigram_model.json`, `bigram_model.json`, `trigram_model.json`, `results/final_test_config.json`, `results/final_test_fingerprints.json`, and the archived `results/test_primary.csv`. Use the verified artifacts from the completed experiment.
 
+## Public demo
+
+Run `python -B -m streamlit run app_public.py` from the repository root after installing the demo requirements. Choose one of five screened examples. This entry point reads the archived [example predictions](../results/demo_predictions.csv) and [primary test scores](../results/test_primary.csv).
+
 ## Input and special tokens
 
 - **Raw English** uses the existing case-sensitive raw tokenizer. It matched 81.96% of the official validation sentences exactly. The frozen benchmark uses official CoNLL-U tokens and teacher forcing. Raw-text autocomplete performance remains unmeasured by that benchmark.
@@ -23,9 +27,9 @@ The app reads `vocab.json`, `unigram_model.json`, `bigram_model.json`, `trigram_
 
 ## Architecture and scoring flow
 
-`app.py` renders the input controls, token views, three model comparisons, and archived benchmark. Its `load_demo()` function uses `st.cache_resource` to keep the read-only model objects across widget reruns. `demo_theme.css` handles presentation and the layout adapts to the available width. [Streamlit resource caching](https://docs.streamlit.io/develop/api-reference/caching-and-state/st.cache_resource)
+[`app.py`](../app.py) launches the [local view](../ngram_lm/demo/local.py), which renders the input controls, token views, three model comparisons, and archived benchmark. Its `load_demo()` function uses `st.cache_resource` to keep the read-only model objects across widget reruns. [The stylesheet](../assets/demo_theme.css) handles presentation and the layout adapts to the available width. [Streamlit resource caching](https://docs.streamlit.io/develop/api-reference/caching-and-state/st.cache_resource)
 
-`prediction.py` verifies the final configuration, vocabulary, and model fingerprints before it loads the count tables. It picks the active line, tokenizes it or reads exact tokens, and calls the original encoder for the frozen vocabulary mapping. Unigram uses the global count. Bigram uses the last mapped token, and Trigram uses the last two. Missing history positions use BOS. EOS is available as a candidate and the current input history contains only prefix tokens and applicable BOS padding.
+[`ngram_lm/prediction.py`](../ngram_lm/prediction.py) verifies the final configuration, vocabulary, and model fingerprints before it loads the count tables. It picks the active line, tokenizes it or reads exact tokens, and calls the original encoder for the frozen vocabulary mapping. Unigram uses the global count. Bigram uses the last mapped token, and Trigram uses the last two. Missing history positions use BOS. EOS is available as a candidate and the current input history contains only prefix tokens and applicable BOS padding.
 
 The model API provides its count-based top-k ranking, including deterministic ascending-ID ties. The JSON artifacts store the original alpha metadata from training, while the demo scores their unchanged counts using the final approved `alpha = 0.01`. For the candidate count `c(h,w)` and context count `c(h)`, the displayed probability is `(c(h,w) + 0.01) / (c(h) + 0.01 × 9,641)`. On an unseen context, this becomes `1 / 9,641` for every legal candidate, so the panel identifies an ID-ordered uniform tie. The candidate table's `Count` column gives `c(h,w)`.
 
@@ -40,8 +44,8 @@ The five inputs demonstrate predictions qualitatively. The separate frozen bench
 ## Reproduce and verify
 
 ```sh
-.venv-demo/bin/python -B generate_demo.py
+.venv-demo/bin/python -B -m scripts.generate_demo --output .repro/results/demo_predictions.csv
 .venv-demo/bin/python -B -m unittest discover -s tests -v
 ```
 
-`generate_demo.py` calls the same prediction interface and writes one row per example and model to `results/demo_predictions.csv`. The tests check prefix handling, counts, rankings and probabilities, the frozen inputs, and the Streamlit input controls using AppTest. [Streamlit app testing](https://docs.streamlit.io/develop/api-reference/app-testing)
+[The demo export script](../scripts/generate_demo.py) calls the same prediction interface and writes one row per example and model to the local replay directory. The tests check prefix handling, counts, rankings and probabilities, the frozen inputs, and the Streamlit input controls using AppTest. [Streamlit app testing](https://docs.streamlit.io/develop/api-reference/app-testing)

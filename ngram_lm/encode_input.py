@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import re
 
-from preprocessing import (
+from ngram_lm.preprocessing import (
     SPECIAL_TOKENS,
     encode_words,
     load_vocabulary,

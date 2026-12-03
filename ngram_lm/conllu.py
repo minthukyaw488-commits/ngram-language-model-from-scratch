@@ -1,12 +1,13 @@
 """Read sentence blocks and classify rows in the EWT CoNLL-U files."""
 
-from pathlib import Path
 import re
+
+from ngram_lm.paths import PROJECT_DIR
 
 
 COLUMNS = "ID FORM LEMMA UPOS XPOS FEATS HEAD DEPREL DEPS MISC".split()
 ROW_ID = re.compile(r"[1-9][0-9]*([.-][1-9][0-9]*)?|0\.[1-9][0-9]*")
-DATA_DIR = Path(__file__).resolve().parent / "data" / "ud-english-ewt-v2.15"
+DATA_DIR = PROJECT_DIR / "data" / "ud-english-ewt-v2.15"
 
 
 def parse_sentences(text, source):

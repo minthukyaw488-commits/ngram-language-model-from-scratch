@@ -6,8 +6,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from bigram import BigramLanguageModel
-from preprocessing import (
+from ngram_lm.bigram import BigramLanguageModel
+from ngram_lm.preprocessing import (
     BOS_ID,
     BOS_TOKEN,
     EOS_ID,
@@ -17,8 +17,8 @@ from preprocessing import (
     encode_words,
     prediction_events,
 )
-from trigram import TrigramLanguageModel, summarize_model
-from unigram import UnigramLanguageModel
+from ngram_lm.trigram import TrigramLanguageModel, summarize_model
+from ngram_lm.unigram import UnigramLanguageModel
 
 
 class TestTrigramLanguageModel(unittest.TestCase):

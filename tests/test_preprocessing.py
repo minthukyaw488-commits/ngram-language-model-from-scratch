@@ -5,9 +5,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from encode_input import measure_raw_agreement, tokenize_text
-from finalize_vocabulary import finalize_vocabulary
-from preprocessing import (
+from ngram_lm.encode_input import measure_raw_agreement, tokenize_text
+from scripts.finalize_vocabulary import finalize_vocabulary
+from ngram_lm.preprocessing import (
     BOS_ID,
     EOS_ID,
     SPECIAL_TOKENS,

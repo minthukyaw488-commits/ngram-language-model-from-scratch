@@ -3,11 +3,11 @@
 import argparse
 from pathlib import Path
 
-from plot_validation import COLORS, MARKERS, MODELS, axes, plt, read_csv, save
 from matplotlib.ticker import FuncFormatter, PercentFormatter
 
+from ngram_lm.paths import REPLAY_RESULTS
+from scripts.plot_validation import COLORS, MARKERS, MODELS, axes, plt, read_csv, save
 
-DEFAULT_RESULTS = Path(__file__).resolve().parent / "results"
 FORMAT_COUNT = FuncFormatter(lambda value, _: f"{value:,.0f}")
 
 
@@ -66,7 +66,7 @@ def grouped_figure(rows, destination):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS)
+    parser.add_argument("--results-dir", type=Path, default=REPLAY_RESULTS)
     args = parser.parse_args()
     directory = args.results_dir
     rows = read_csv(directory / "test_primary.csv")

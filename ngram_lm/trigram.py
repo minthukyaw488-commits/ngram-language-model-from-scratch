@@ -6,9 +6,9 @@ import json
 from pathlib import Path
 from statistics import mean, median
 
-from conditional_model import SparseConditionalModel
-from model_support import DEFAULT_ALPHA, VOCAB_PATH
-from preprocessing import load_vocabulary, read_tokenized_sentences, read_unique_training_sentences
+from ngram_lm.conditional_model import SparseConditionalModel
+from ngram_lm.model_support import DEFAULT_ALPHA, VOCAB_PATH
+from ngram_lm.preprocessing import load_vocabulary, read_tokenized_sentences, read_unique_training_sentences
 
 
 class TrigramLanguageModel(SparseConditionalModel):

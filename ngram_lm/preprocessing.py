@@ -7,7 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unicodedata import normalize
 
-from conllu import DATA_DIR, parse_sentences
+from ngram_lm.conllu import DATA_DIR, parse_sentences
 
 
 UNKNOWN_TOKEN = "<UNK>"

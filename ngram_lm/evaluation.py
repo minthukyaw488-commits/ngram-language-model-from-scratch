@@ -5,7 +5,7 @@ from dataclasses import dataclass, field
 from hashlib import sha256
 from math import exp, fsum, inf, isfinite, log
 
-from preprocessing import EOS_ID, encode_words, prediction_events
+from ngram_lm.preprocessing import EOS_ID, encode_words, prediction_events
 
 
 CONTEXT_GROUPS = (

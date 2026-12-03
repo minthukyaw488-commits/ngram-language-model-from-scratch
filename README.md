@@ -2,7 +2,7 @@
 
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-356A99?style=flat-square)](#vocabulary-reconstruction-and-privacy)
 [![UD English EWT v2.15](https://img.shields.io/badge/UD_English_EWT-v2.15-287D72?style=flat-square)](DATA_ATTRIBUTION.md)
-[![64 unit tests passed](https://img.shields.io/badge/Unit_tests-64_passed-348456?style=flat-square)](reports/reproducibility.md#stage-113-clean-readme-verification)
+[![64 unit tests passed](https://img.shields.io/badge/Unit_tests-64_passed-348456?style=flat-square)](reports/reproducibility.md#repository-layout-verification)
 
 An undergraduate NLP experiment on next-word prediction. Three count-based models share the same training data, vocabulary, and scoring rules. The experiment varies how many preceding tokens each model can use.
 
@@ -10,7 +10,9 @@ An undergraduate NLP experiment on next-word prediction. Three count-based model
 
 ## Interactive demo
 
-Enter a sentence prefix such as `I want to learn` to compare the top five predictions from all three models. The app displays the tokenized prefix, mapped vocabulary tokens, context counts, and candidate probabilities.
+The public demo lets you select from five examples and uses the archived predictions. Launch it with `python -B -m streamlit run app_public.py` after installing the requirements. [Demo guide](reports/demo_setup.md#public-demo)
+
+In the local app, enter a sentence prefix such as `I want to learn` to compare the top five predictions from all three models. The app displays the tokenized prefix, mapped vocabulary tokens, context counts, and candidate probabilities.
 
 ![Local Streamlit demo showing Unigram, Bigram, and Trigram predictions for I want to learn](assets/demo-readme.png)
 
@@ -68,11 +70,12 @@ python -m pip check
 export PYTHONHASHSEED=0
 export PYTHONDONTWRITEBYTECODE=1
 
-python -B download_data.py
+python -B -m scripts.download_data
 mkdir -p .repro/results
-python -B audit_dataset.py > .repro/dataset_audit.json
-python -B preprocessing.py --write-candidates .repro/candidates
-python -B finalize_vocabulary.py --previous .repro/candidates/min_freq_2/vocab.json --output vocab.json
+python -B -m scripts.audit_dataset > .repro/dataset_audit.json
+cmp .repro/dataset_audit.json results/dataset_audit.json
+python -B -m ngram_lm.preprocessing --write-candidates .repro/candidates
+python -B -m scripts.finalize_vocabulary --previous .repro/candidates/min_freq_2/vocab.json --output vocab.json
 python - <<'PYVERIFY'
 from hashlib import sha256
 from pathlib import Path
@@ -87,37 +90,38 @@ PYVERIFY
 
 ## Reproduce the experiment
 
-Keep the same activated environment. These commands rebuild the three models, replay validation and both test tracks, run the tests, and check the frozen fingerprints and reproduced outputs against the archive.
+Keep the same activated environment and run from the repository root. These commands rebuild the three models, replay validation and both test tracks, run the tests, and check the frozen fingerprints and reproduced outputs against the archive.
 
 ```sh
 for model in unigram bigram trigram; do
-  python -B "$model.py" --train data/ud-english-ewt-v2.15/en_ewt-ud-train.conllu --output "${model}_model.json"
+  python -B -m "ngram_lm.$model" --train data/ud-english-ewt-v2.15/en_ewt-ud-train.conllu --output "${model}_model.json"
 done
 
-python -B validate.py --results-dir .repro/results
-python -B evaluate_test.py --validation-dir .repro/results --results-dir .repro/results --freeze
-python -B evaluate_test.py --validation-dir .repro/results --results-dir .repro/results
+python -B -m scripts.validate --results-dir .repro/results
+python -B -m scripts.evaluate_test --validation-dir .repro/results --results-dir .repro/results --freeze
+python -B -m scripts.evaluate_test --validation-dir .repro/results --results-dir .repro/results
 python -B -m unittest discover -s tests -v
-python -B generate_demo.py --output .repro/results/demo_predictions.csv
-python -B verify_reproduction.py
+python -B -m scripts.generate_demo --output .repro/results/demo_predictions.csv
+python -B -m scripts.verify_reproduction
 
 python -B -m streamlit run app.py
 ```
 
-The evaluation replay writes to `.repro/results/`. The original evaluation tables remain in `results/`. The count fits use deterministic data and token order. [Verified commands and hashes](reports/reproducibility.md)
+The replay writes to `.repro/results/`. Start from a fresh checkout if this directory contains a lock from the previous layout. The verifier checks the frozen inputs and archived scores and matches the replay source hashes to the current code. [Verified commands and hashes](reports/reproducibility.md)
 
 ## Repository layout
 
 | Location | What to look for |
 | --- | --- |
-| `download_data.py`, `conllu.py`, `preprocessing.py`, `finalize_vocabulary.py` | Pinned release download, split policies, and vocabulary construction |
-| `unigram.py`, `bigram.py`, `trigram.py`, `conditional_model.py` | Standard-library count models and JSON serialization |
-| `validate.py`, `evaluate_test.py`, `evaluation.py`, `analyze_errors.py` | Shared evaluation, validation selection, and error analysis |
-| `app.py`, `prediction.py`, `generate_demo.py` | Streamlit app, prediction interface, and demo export |
-| `tests/` | Probability, preprocessing, evaluation, and app tests |
-| `results/` | Frozen configuration, metrics, and figures |
-| `reports/` | Analysis, examples, privacy review, and reproduction record |
-| `assets/` | Desktop and mobile screenshots |
+| [`app.py`](app.py), [`app_public.py`](app_public.py) | Local and public Streamlit entry points |
+| [`ngram_lm/`](ngram_lm/) | Preprocessing, count models, evaluation, and prediction |
+| [`ngram_lm/demo/`](ngram_lm/demo/) | Streamlit views for local input and public examples |
+| [`scripts/`](scripts/) | Data download, vocabulary build, scoring, error analysis, plots, and verification |
+| [`tests/`](tests/) | Probability, preprocessing, evaluation, and app tests |
+| [`results/`](results/) | Archived data audit, frozen configuration, metrics, and figures |
+| [`reports/`](reports/) | Analysis, examples, privacy review, and reproduction record |
+| [`assets/`](assets/) | README visuals, screenshots, and the local demo stylesheet |
+| [`licenses/`](licenses/) | Third-party license texts |
 
 ## Limitations and credits
 

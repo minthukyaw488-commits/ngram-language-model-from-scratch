@@ -1,13 +1,14 @@
 """Fetch and verify the official UD English EWT v2.15 files."""
 
 from hashlib import sha256
-from pathlib import Path
 from urllib.request import urlopen
+
+from ngram_lm.paths import PROJECT_DIR
 
 
 REVISION = "4dc8e10cf32352e11ab2c46e024b19853b91546e"
 BASE_URL = f"https://raw.githubusercontent.com/UniversalDependencies/UD_English-EWT/{REVISION}"
-DATA_DIR = Path(__file__).resolve().parent / "data" / "ud-english-ewt-v2.15"
+DATA_DIR = PROJECT_DIR / "data" / "ud-english-ewt-v2.15"
 FILES = {
     "en_ewt-ud-train.conllu": "a049fc40822e21593ff89ccd0a4b081443f09fae71b61f813c624aa598f6c566",
     "en_ewt-ud-dev.conllu": "14a82ce2c4c4648c3e7c4efc76872c85c5f4c39643fcb7f9c91a45a58157a270",

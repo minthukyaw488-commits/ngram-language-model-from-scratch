@@ -3,40 +3,38 @@
 import argparse
 from collections import Counter
 import csv
-from hashlib import sha256
 import json
 from math import fsum
 from pathlib import Path
 
-from evaluation import collect_evaluation
-from model_support import read_model_json, write_model_json
-from preprocessing import DATA_DIR, load_vocabulary, read_nonoverlapping_evaluation_sentences, read_tokenized_sentences
-from validate import GROUP_METRICS, MODELS, write_csv
+from ngram_lm.evaluation import collect_evaluation
+from ngram_lm.experiment import (
+    APPROVED_ALPHA, CONFIG_NAME, FINGERPRINT_NAME, MODELS, PRIMARY_TRACK, file_hash, fingerprints, read_json,
+)
+from ngram_lm.model_support import read_model_json, write_model_json
+from ngram_lm.paths import PROJECT_DIR, REPLAY_RESULTS
+from ngram_lm.preprocessing import DATA_DIR, load_vocabulary, read_nonoverlapping_evaluation_sentences, read_tokenized_sentences
+from scripts.validate import GROUP_METRICS, write_csv
 
 
-PROJECT_DIR = Path(__file__).resolve().parent
-APPROVED_ALPHA = 0.01
-CONFIG_NAME = "final_test_config.json"
-FINGERPRINT_NAME = "final_test_fingerprints.json"
-PRIMARY_TRACK = "primary_nonoverlapping_test"
 OFFICIAL_TRACK = "secondary_full_official_test_same_frozen_models"
 CODE_FILES = (
-    "evaluate_test.py", "evaluation.py", "preprocessing.py", "conllu.py", "validate.py",
-    "model_support.py", "unigram.py", "bigram.py", "trigram.py", "conditional_model.py",
+    "ngram_lm/__init__.py",
+    "ngram_lm/bigram.py",
+    "ngram_lm/conditional_model.py",
+    "ngram_lm/conllu.py",
+    "ngram_lm/evaluation.py",
+    "ngram_lm/experiment.py",
+    "ngram_lm/model_support.py",
+    "ngram_lm/paths.py",
+    "ngram_lm/preprocessing.py",
+    "ngram_lm/trigram.py",
+    "ngram_lm/unigram.py",
+    "scripts/__init__.py",
+    "scripts/evaluate_test.py",
+    "scripts/validate.py",
 )
 VALIDATION_FILES = ("validation_summary.json", "validation_sweep.csv")
-
-
-def file_hash(path):
-    return sha256(path.read_bytes()).hexdigest()
-
-
-def fingerprints(directory, filenames):
-    return {name: file_hash(directory / name) for name in filenames}
-
-
-def read_json(path):
-    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def freeze_configuration(data_dir, model_dir, validation_dir, results_dir):
@@ -123,11 +121,13 @@ def load_lock(data_dir, model_dir, validation_dir, results_dir):
         raise ValueError("Final test configuration differs from the pre-test lock")
     for key, directory in (
         ("model_input_sha256", model_dir), ("train_dev_sha256", data_dir),
-        ("validation_result_sha256", validation_dir), ("evaluation_code_sha256", PROJECT_DIR),
+        ("validation_result_sha256", validation_dir),
     ):
         expected = manifest[key]
         if fingerprints(directory, expected) != expected:
             raise ValueError(f"Frozen inputs differ from the pre-test lock: {key}")
+    if manifest["evaluation_code_sha256"] != fingerprints(PROJECT_DIR, CODE_FILES):
+        raise ValueError("Evaluation code differs from the pre-test lock. Use a fresh replay directory.")
     return config, manifest
 
 
@@ -256,8 +256,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=DATA_DIR)
     parser.add_argument("--model-dir", type=Path, default=PROJECT_DIR)
-    parser.add_argument("--validation-dir", type=Path, default=PROJECT_DIR / "results")
-    parser.add_argument("--results-dir", type=Path, default=PROJECT_DIR / "results")
+    parser.add_argument("--validation-dir", type=Path, default=REPLAY_RESULTS)
+    parser.add_argument("--results-dir", type=Path, default=REPLAY_RESULTS)
     parser.add_argument("--freeze", action="store_true", help="Write the pre-test lock without reading test")
     args = parser.parse_args()
     action = freeze_configuration if args.freeze else run_test

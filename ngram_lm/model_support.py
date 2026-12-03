@@ -5,11 +5,12 @@ from math import isfinite
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from preprocessing import SPECIAL_TOKENS
+from ngram_lm.paths import PROJECT_DIR
+from ngram_lm.preprocessing import SPECIAL_TOKENS
 
 
 DEFAULT_ALPHA = 0.1
-VOCAB_PATH = Path(__file__).resolve().parent / "vocab.json"
+VOCAB_PATH = PROJECT_DIR / "vocab.json"
 
 
 def validate_configuration(token_to_id, alpha):

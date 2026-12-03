@@ -7,8 +7,8 @@ from itertools import combinations
 import json
 from pathlib import Path
 
-from conllu import COLUMNS, DATA_DIR, parse_sentences
-from preprocessing import normalize_sentence_text
+from ngram_lm.conllu import COLUMNS, DATA_DIR, parse_sentences
+from ngram_lm.preprocessing import normalize_sentence_text
 
 SPLITS = ("train", "dev", "test")
 

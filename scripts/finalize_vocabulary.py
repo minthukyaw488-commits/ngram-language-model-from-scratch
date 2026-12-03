@@ -6,7 +6,8 @@ from itertools import chain
 import json
 from pathlib import Path
 
-from preprocessing import (
+from ngram_lm.paths import PROJECT_DIR
+from ngram_lm.preprocessing import (
     BOS_TOKEN,
     DATA_DIR,
     EOS_TOKEN,
@@ -21,7 +22,6 @@ from preprocessing import (
 
 
 MIN_FREQ = 2
-PROJECT_DIR = Path(__file__).resolve().parent
 PREVIOUS_VOCAB = PROJECT_DIR / "vocab_candidates" / "min_freq_2" / "vocab.json"
 
 

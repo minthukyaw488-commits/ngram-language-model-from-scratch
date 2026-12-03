@@ -6,8 +6,8 @@ import json
 from math import fsum
 from pathlib import Path
 
-from model_support import DEFAULT_ALPHA, VOCAB_PATH, read_model_json, validate_configuration, write_model_json
-from preprocessing import (
+from ngram_lm.model_support import DEFAULT_ALPHA, VOCAB_PATH, read_model_json, validate_configuration, write_model_json
+from ngram_lm.preprocessing import (
     BOS_ID,
     EOS_TOKEN,
     UNKNOWN_TOKEN,

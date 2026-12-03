@@ -4,27 +4,28 @@ The reproduction used a separate Stage 11 checkout on macOS arm64 with CPython 3
 
 ## Commands
 
-The [README workflow](../README.md#reproduce-the-experiment) lists the complete first-run commands. The isolated copy used the following commands after activating its new virtual environment. Audit, training, and verification logs were captured separately. The Streamlit check used an alternate loopback port to avoid the working project's port.
+The [README workflow](../README.md#reproduce-the-experiment) lists the complete first-run commands. The following commands are for the current folder layout. Run them from the repository root after activating the environment. Audit, training, and verification logs were captured separately. The Streamlit check used an alternate loopback port to avoid the working project's port.
 
 ```sh
 python -m pip install --no-cache-dir -r requirements.txt
 python -m pip check
 export PYTHONHASHSEED=0
 export PYTHONDONTWRITEBYTECODE=1
-python -B download_data.py
+python -B -m scripts.download_data
 mkdir -p .repro/results
-python -B audit_dataset.py > .repro/dataset_audit.json
-python -B preprocessing.py --write-candidates .repro/candidates
-python -B finalize_vocabulary.py --previous .repro/candidates/min_freq_2/vocab.json --output vocab.json
+python -B -m scripts.audit_dataset > .repro/dataset_audit.json
+cmp .repro/dataset_audit.json results/dataset_audit.json
+python -B -m ngram_lm.preprocessing --write-candidates .repro/candidates
+python -B -m scripts.finalize_vocabulary --previous .repro/candidates/min_freq_2/vocab.json --output vocab.json
 for model in unigram bigram trigram; do
-  python -B "$model.py" --train data/ud-english-ewt-v2.15/en_ewt-ud-train.conllu --output "${model}_model.json"
+  python -B -m "ngram_lm.$model" --train data/ud-english-ewt-v2.15/en_ewt-ud-train.conllu --output "${model}_model.json"
 done
-python -B validate.py --results-dir .repro/results
-python -B evaluate_test.py --validation-dir .repro/results --results-dir .repro/results --freeze
-python -B evaluate_test.py --validation-dir .repro/results --results-dir .repro/results
+python -B -m scripts.validate --results-dir .repro/results
+python -B -m scripts.evaluate_test --validation-dir .repro/results --results-dir .repro/results --freeze
+python -B -m scripts.evaluate_test --validation-dir .repro/results --results-dir .repro/results
 python -B -m unittest discover -s tests -v
-python -B generate_demo.py --output .repro/results/demo_predictions.csv
-python -B verify_reproduction.py
+python -B -m scripts.generate_demo --output .repro/results/demo_predictions.csv
+python -B -m scripts.verify_reproduction
 python -B -m streamlit run app.py --server.port 8503
 ```
 
@@ -44,7 +45,7 @@ From a separate terminal, `curl --fail --silent --show-error http://127.0.0.1:85
 | Demo prediction export | Five prefixes × three orders, byte-identical CSV |
 | Test suite and app | 64/64 passed, local Streamlit health and frontend HTTP response verified |
 
-The verifier compared the locally rebuilt vocabulary and three models against the frozen manifest. It also checked eleven generated files against their archived counterparts: both final lock files, both test CSVs, the test summary, both context-group CSVs, the validation summary and sweep, the validation/test comparison CSV, and the demo prediction CSV. All matched exactly. The primary test replay used the original Stage 7 training counts, shared alpha and target policy. It did not perform additional selection.
+In the original flat layout, the verifier matched the rebuilt vocabulary, all three models, and eleven regenerated outputs byte for byte. See [repository layout verification](#repository-layout-verification) for how the current verifier checks the replay fingerprint manifest. The primary test replay used the original Stage 7 training counts, shared alpha and target policy. It did not perform additional selection.
 
 | Frozen file | SHA-256 |
 | --- | --- |
@@ -65,14 +66,14 @@ The final audit used a fresh extraction of the Stage 11 archive, CPython 3.12.2 
 
 ### Vocabulary-only check
 
-After the documented environment setup and `python -B download_data.py`, run the following commands from the repository root. Only the training split supplies vocabulary counts. Validation is used for diagnostic statistics.
+After the documented environment setup and `python -B -m scripts.download_data`, run the following commands from the repository root. Only the training split supplies vocabulary counts. Validation is used for diagnostic statistics.
 
 ```sh
 export PYTHONHASHSEED=0
 export PYTHONDONTWRITEBYTECODE=1
 mkdir -p .repro/results
-python -B preprocessing.py --write-candidates .repro/candidates
-python -B finalize_vocabulary.py --previous .repro/candidates/min_freq_2/vocab.json --output vocab.json
+python -B -m ngram_lm.preprocessing --write-candidates .repro/candidates
+python -B -m scripts.finalize_vocabulary --previous .repro/candidates/min_freq_2/vocab.json --output vocab.json
 python -c 'from hashlib import sha256; from pathlib import Path; p=Path("vocab.json"); expected="0ba48b692417992a94e4a4fbb53590536fb265d9512861f99e5bf77ce9418138"; actual=sha256(p.read_bytes()).hexdigest(); print(actual); raise SystemExit(actual != expected)'
 ```
 
@@ -92,9 +93,24 @@ The vocabulary builder produced 9,642 saved entries and 9,641 prediction entries
 
 The release ZIP and the tree of a local one-commit Git audit were compared path-for-path and byte-for-byte. The ignore rules excluded the reconstructed vocabulary, model tables, downloaded data, and local verification artifacts. The final scan is recorded in the [privacy audit](privacy_audit.md#stage-113-final-release-verification). Professor acceptance of local vocabulary regeneration for submission remains pending.
 
-## GitHub publication commands
+## Repository layout verification
 
-Create the initial commit from a fresh extraction of the final ZIP. Run these local commands from the directory containing that ZIP, with Git author information configured.
+Run the workflow above from a fresh checkout when starting with the reorganized source tree. A previous `.repro/results/` manifest records a different source layout and is rejected. Every archived result, including the Stage 7 fingerprint manifest, is preserved byte for byte. The replay manifest locks the current source paths and source bytes. The verifier requires its configuration, model, train/development data, and validation-result hashes to match the historical manifest and checks its evaluation-code hashes against the current tree. The ten other generated configuration, evaluation, and demo files must match the archive byte for byte.
+
+The reorganized checkout reused the SHA-256-verified official split files and ran the full reconstruction with Python 3.12. All 64 unit tests passed, including the local Streamlit AppTest. A separate AppTest exercised all five examples in the public demo. The public app reads the screened archived CSVs and does not need downloaded data, a vocabulary, or model JSONs.
+
+The reproduced error summary and pairwise comparison matched the archive byte for byte. To reproduce those tables and generate plots into the replay directory, run these commands after scoring. The error-analysis export can include original source excerpts and should stay local.
+
+```sh
+python -B -m scripts.analyze_errors --archive-dir .repro/results --results-dir .repro/results
+python -B -m scripts.plot_validation --results-dir .repro/results
+python -B -m scripts.plot_test --results-dir .repro/results
+python -B -m scripts.plot_error_analysis --results-dir .repro/results
+```
+
+## Initial GitHub publication record
+
+The initial release procedure used the screened ZIP. These commands document that procedure and apply to a new repository setup.
 
 ```sh
 unzip -q ngram-language-model-from-scratch.zip -d ngram-release

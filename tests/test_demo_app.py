@@ -3,7 +3,7 @@
 from importlib.util import find_spec
 import unittest
 
-from prediction import PROJECT_DIR
+from ngram_lm.paths import PROJECT_DIR
 
 
 @unittest.skipUnless(find_spec("streamlit"), "Run UI smoke tests in .venv-demo")

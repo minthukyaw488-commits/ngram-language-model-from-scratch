@@ -6,8 +6,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from preprocessing import BOS_TOKEN, EOS_TOKEN, SPECIAL_TOKENS, UNKNOWN_TOKEN
-from unigram import UnigramLanguageModel
+from ngram_lm.preprocessing import BOS_TOKEN, EOS_TOKEN, SPECIAL_TOKENS, UNKNOWN_TOKEN
+from ngram_lm.unigram import UnigramLanguageModel
 
 
 class TestUnigramLanguageModel(unittest.TestCase):

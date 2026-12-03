@@ -4,11 +4,12 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from bigram import BigramLanguageModel
-from prediction import PROJECT_DIR, Predictor, read_primary_benchmark
-from preprocessing import BOS_TOKEN, EOS_TOKEN, SPECIAL_TOKENS, UNKNOWN_TOKEN
-from trigram import TrigramLanguageModel
-from unigram import UnigramLanguageModel
+from ngram_lm.bigram import BigramLanguageModel
+from ngram_lm.paths import PROJECT_DIR
+from ngram_lm.prediction import Predictor, read_primary_benchmark
+from ngram_lm.preprocessing import BOS_TOKEN, EOS_TOKEN, SPECIAL_TOKENS, UNKNOWN_TOKEN
+from ngram_lm.trigram import TrigramLanguageModel
+from ngram_lm.unigram import UnigramLanguageModel
 
 
 class TestPrediction(unittest.TestCase):

@@ -3,15 +3,13 @@
 import argparse
 from pathlib import Path
 
-from plot_validation import plt, read_csv, save
-
-
-DEFAULT_RESULTS = Path(__file__).resolve().parent / "results"
+from ngram_lm.paths import REPLAY_RESULTS
+from scripts.plot_validation import plt, read_csv, save
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS)
+    parser.add_argument("--results-dir", type=Path, default=REPLAY_RESULTS)
     args = parser.parse_args()
     rows = read_csv(args.results_dir / "pairwise_prediction_comparison.csv")
     counts = {(r["bigram_top1_correct"] == "True", r["trigram_top1_correct"] == "True"):

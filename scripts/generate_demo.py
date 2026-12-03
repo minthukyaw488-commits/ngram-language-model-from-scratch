@@ -5,9 +5,10 @@ from dataclasses import asdict
 import json
 from pathlib import Path
 
-from evaluate_test import APPROVED_ALPHA
-from prediction import DEMO_PREFIXES, PROJECT_DIR, Predictor
-from validate import write_csv
+from ngram_lm.experiment import APPROVED_ALPHA
+from ngram_lm.paths import REPLAY_RESULTS
+from ngram_lm.prediction import DEMO_PREFIXES, Predictor
+from scripts.validate import write_csv
 
 
 def demo_rows(predictor):
@@ -27,7 +28,7 @@ def demo_rows(predictor):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=PROJECT_DIR / "results" / "demo_predictions.csv")
+    parser.add_argument("--output", type=Path, default=REPLAY_RESULTS / "demo_predictions.csv")
     args = parser.parse_args()
     args.output.parent.mkdir(parents=True, exist_ok=True)
     write_csv(args.output, list(demo_rows(Predictor.load())))

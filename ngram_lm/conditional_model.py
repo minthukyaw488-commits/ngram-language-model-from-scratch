@@ -4,8 +4,8 @@ from collections import Counter, defaultdict
 from itertools import islice
 from math import fsum
 
-from model_support import DEFAULT_ALPHA, read_model_json, validate_configuration, write_model_json
-from preprocessing import BOS_ID, EOS_ID, UNK_ID, encode_words, prediction_events
+from ngram_lm.model_support import DEFAULT_ALPHA, read_model_json, validate_configuration, write_model_json
+from ngram_lm.preprocessing import BOS_ID, EOS_ID, UNK_ID, encode_words, prediction_events
 
 
 class SparseConditionalModel:

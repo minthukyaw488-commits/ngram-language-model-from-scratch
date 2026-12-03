@@ -1,5 +1,7 @@
 # Project change log
 
+Historical stage entries use the paths and commands from the original flat source layout. See the [README](README.md#reproduce-the-experiment) for the current commands.
+
 ## Stage 1 — Dataset exploration
 
 **Date:** 2026-12-01  
@@ -682,3 +684,11 @@ Codex added a separate contributor guide covering issue reports, local testing, 
 The student chose separate Interactive demo, Results, and Dataset and methods sections and supplied the Gemini workflow illustration. Codex arranged the three sections and added captions and image descriptions. The Results section displays the existing primary test chart. The README credits the Gemini illustration and keeps both reproduction command blocks identical.
 
 The student approved a tighter frame for the local demo screenshot. Codex exported the approved crop as `assets/demo-readme.png` and linked it in the Interactive demo section. The frame retains the input, all three prediction tables, and the frozen test results.
+
+## Repository source layout
+
+The student approved grouping the model code under `ngram_lm/` and the experiment commands under `scripts/`. Codex moved the modules, updated imports and command examples, and kept `app.py` and `app_public.py` as the Streamlit entry points. The stylesheet moved to `assets/` and the byte-identical dataset audit moved to `results/`. The public app still reads the screened prediction and benchmark tables. The original report, assets, scores, and frozen artifacts were retained.
+
+The replay now fingerprints the reorganized evaluation source and writes its lock under `.repro/results/`. The archived Stage 7 manifest remains the historical record. The verifier compares frozen input hashes and reproduced outputs with that archive and checks the replay source hashes against the current files. [Reproduction record](reports/reproducibility.md#repository-layout-verification)
+
+Verification rebuilt the vocabulary and all three model files byte for byte, replayed validation and both test tracks, and passed all 64 unit tests. Both Streamlit entry points passed their app checks. The generated error summary and pairwise outcome table matched their archives.

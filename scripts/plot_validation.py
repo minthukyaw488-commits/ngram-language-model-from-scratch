@@ -12,8 +12,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FuncFormatter, PercentFormatter
 
+from ngram_lm.paths import REPLAY_RESULTS
 
-DEFAULT_RESULTS = Path(__file__).resolve().parent / "results"
+
 MODELS = ("Unigram", "Bigram", "Trigram")
 COLORS = dict(zip(MODELS, ("#345478", "#087C83", "#BC5328"), strict=True))
 MARKERS = dict(zip(MODELS, ("o", "s", "^"), strict=True))
@@ -138,7 +139,7 @@ def grouped_figure(summary, groups, destination):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS)
+    parser.add_argument("--results-dir", type=Path, default=REPLAY_RESULTS)
     args = parser.parse_args()
     directory = args.results_dir
     summary = json.loads((directory / "validation_summary.json").read_text(encoding="utf-8"))

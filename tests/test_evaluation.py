@@ -3,11 +3,11 @@
 from math import isinf, log
 import unittest
 
-from bigram import BigramLanguageModel
-from evaluation import EvaluationCounts, collect_evaluation
-from preprocessing import SPECIAL_TOKENS
-from trigram import TrigramLanguageModel
-from unigram import UnigramLanguageModel
+from ngram_lm.bigram import BigramLanguageModel
+from ngram_lm.evaluation import EvaluationCounts, collect_evaluation
+from ngram_lm.preprocessing import SPECIAL_TOKENS
+from ngram_lm.trigram import TrigramLanguageModel
+from ngram_lm.unigram import UnigramLanguageModel
 
 
 class TestEvaluation(unittest.TestCase):

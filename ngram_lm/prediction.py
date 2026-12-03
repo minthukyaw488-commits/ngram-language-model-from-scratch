@@ -2,16 +2,14 @@
 
 import csv
 from dataclasses import dataclass
-from pathlib import Path
 
-from encode_input import tokenize_text
-from evaluate_test import APPROVED_ALPHA, CONFIG_NAME, FINGERPRINT_NAME, PRIMARY_TRACK, file_hash, read_json
-from model_support import read_model_json
-from preprocessing import BOS_TOKEN, encode_words, load_vocabulary
-from validate import MODELS
+from ngram_lm.encode_input import tokenize_text
+from ngram_lm.experiment import APPROVED_ALPHA, CONFIG_NAME, FINGERPRINT_NAME, MODELS, PRIMARY_TRACK, file_hash, read_json
+from ngram_lm.model_support import read_model_json
+from ngram_lm.paths import PROJECT_DIR
+from ngram_lm.preprocessing import BOS_TOKEN, encode_words, load_vocabulary
 
 
-PROJECT_DIR = Path(__file__).resolve().parent
 DEMO_PREFIXES = (
     "I want to learn",
     "The doctor is",

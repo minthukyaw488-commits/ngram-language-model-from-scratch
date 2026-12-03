@@ -4,14 +4,14 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from analyze_errors import (
+from scripts.analyze_errors import (
     Candidate, Event, Prediction, Sentence, event_rows, iter_prediction_events,
     paired_outcomes, retained_records, select_examples,
 )
-from bigram import BigramLanguageModel
-from preprocessing import BOS_TOKEN, EOS_TOKEN, SPECIAL_TOKENS, UNKNOWN_TOKEN
-from trigram import TrigramLanguageModel
-from unigram import UnigramLanguageModel
+from ngram_lm.bigram import BigramLanguageModel
+from ngram_lm.preprocessing import BOS_TOKEN, EOS_TOKEN, SPECIAL_TOKENS, UNKNOWN_TOKEN
+from ngram_lm.trigram import TrigramLanguageModel
+from ngram_lm.unigram import UnigramLanguageModel
 
 
 def fake_event(source_order, position, *, bigram_correct=False, trigram_correct=False, nll=1):

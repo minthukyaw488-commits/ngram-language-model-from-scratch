@@ -10,16 +10,17 @@ import json
 from math import exp, fsum, isclose, log
 from pathlib import Path
 
-from evaluate_test import PRIMARY_TRACK, file_hash, load_lock, read_json
-from evaluation import _context_ranking, collect_evaluation
-from preprocessing import (
+from ngram_lm.evaluation import _context_ranking, collect_evaluation
+from ngram_lm.experiment import MODELS, PRIMARY_TRACK, file_hash, read_json
+from ngram_lm.paths import PROJECT_DIR, REPLAY_RESULTS
+from ngram_lm.preprocessing import (
     DATA_DIR, EOS_TOKEN, UNKNOWN_TOKEN, encode_words, load_vocabulary,
     prediction_events, read_annotated_sentences, read_nonoverlapping_evaluation_sentences,
 )
-from validate import MODELS, write_csv
+from scripts.evaluate_test import load_lock
+from scripts.validate import write_csv
 
 
-PROJECT_DIR = Path(__file__).resolve().parent
 CATEGORIES = ("known", "unk", "eos")
 
 
@@ -309,8 +310,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=DATA_DIR)
     parser.add_argument("--model-dir", type=Path, default=PROJECT_DIR)
-    parser.add_argument("--archive-dir", type=Path, default=PROJECT_DIR / "results")
-    parser.add_argument("--results-dir", type=Path, default=PROJECT_DIR / "results")
+    parser.add_argument("--archive-dir", type=Path, default=REPLAY_RESULTS)
+    parser.add_argument("--results-dir", type=Path, default=REPLAY_RESULTS)
     parser.add_argument("--events-jsonl-gz", type=Path, help="Optional local diagnostic export")
     args = parser.parse_args()
     report = run_analysis(args.data_dir, args.model_dir, args.archive_dir, args.results_dir, args.events_jsonl_gz)
