@@ -6,11 +6,21 @@
 
 An undergraduate NLP experiment on next-word prediction. Three count-based models share the same training data, vocabulary, and scoring rules. The experiment varies how many preceding tokens each model can use.
 
-[Results](#results) · [Run the demo](#interactive-demo) · [Build the vocabulary](#vocabulary-reconstruction-and-privacy) · [Reproduce the experiment](#reproduce-the-experiment) · [Repository layout](#repository-layout) · [Contributing](CONTRIBUTING.md)
+[Interactive demo](#interactive-demo) · [Results](#results) · [Dataset and methods](#dataset-and-methods) · [Build the vocabulary](#vocabulary-reconstruction-and-privacy) · [Reproduce the experiment](#reproduce-the-experiment) · [Repository layout](#repository-layout) · [Contributing](CONTRIBUTING.md)
+
+## Interactive demo
+
+Enter a sentence prefix such as `I want to learn` to compare the top five predictions from all three models. The app displays the tokenized prefix, mapped vocabulary tokens, context counts, and candidate probabilities.
+
+![Local Streamlit demo showing Unigram, Bigram, and Trigram predictions for I want to learn](assets/demo-readme.png)
+
+Create the local artifacts using the [vocabulary setup](#vocabulary-reconstruction-and-privacy) and [three model build commands](#reproduce-the-experiment). Then launch the app with `python -B -m streamlit run app.py`. [Open the local demo](http://127.0.0.1:8501) · [Mobile screenshot](assets/demo_mobile.png) · [Five demonstration inputs](reports/demo_examples.md) · [Demo guide](reports/demo_setup.md)
 
 ## Results
 
 Bigram achieved the lowest primary test perplexity at **303.47**, a **24.41% reduction** from the Unigram baseline. All three models scored the same 26,450 held-out targets with shared add-alpha smoothing at **α = 0.01**, selected on validation.
+
+![Primary test perplexity on 26,450 held-out targets. Unigram 401.47, Bigram 303.47, Trigram 1,483.65. Lower is better.](results/figures/06_test_primary_perplexity.png)
 
 | Model | Previous tokens | Validation PPL | Primary test PPL ↓ | Test top-1 ↑ | Test top-5 ↑ |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -22,13 +32,27 @@ Lower perplexity indicates higher average probability on the reference targets. 
 
 The secondary comparison used the same models on all 27,171 official test targets. Perplexity was 395.69 for Unigram, 296.58 for Bigram, and 1,422.31 for Trigram on that separate target set. [Official-test results](results/test_official.csv)
 
-## Interactive demo
+## Dataset and methods
 
-Enter a sentence prefix such as `I want to learn` to compare the top five predictions from all three models. The app displays the tokenized prefix, mapped vocabulary tokens, context counts, and candidate probabilities.
+![Workflow from UD English EWT v2.15 through the deduplicated training vocabulary, the three count models, and validation and held-out evaluation.](assets/dataset-methods.png)
 
-![Streamlit next-word demo comparing Unigram, Bigram, and Trigram after I want to learn](assets/demo_desktop.png)
+*Workflow illustration generated with Gemini. Vocabulary counts use the deduplicated training split. Validation selects α, and the held-out test scores the models.*
 
-Create the local artifacts using the [vocabulary setup](#vocabulary-reconstruction-and-privacy) and [three model build commands](#reproduce-the-experiment). Then launch the app with `python -B -m streamlit run app.py`. [Open the local demo](http://127.0.0.1:8501) · [Mobile screenshot](assets/demo_mobile.png) · [Five demonstration inputs](reports/demo_examples.md) · [Demo guide](reports/demo_setup.md)
+- **Tokenization.** The CoNLL-U reader keeps case and punctuation from integer-ID `FORM` rows. It skips range rows and decimal empty nodes. Training retains the first exact copy of each token sequence. Primary evaluation screens for repeats and cross-split matches using known document IDs, exact token sequences, and normalized text before UNK mapping. The primary train, validation, and test sets contain 11,712, 1,870, and 1,898 sentences, respectively. [Data attribution](DATA_ATTRIBUTION.md) · [CoNLL-U format](https://universaldependencies.org/format.html)
+- **Vocabulary.** IDs 0, 1, and 2 represent `<UNK>`, `<BOS>`, and `<EOS>`. Remaining IDs follow Unicode sort order. Each sentence adds one EOS target. BOS provides left context, and the prediction vocabulary excludes it. Primary validation has 2,731 unknowns among 24,807 lexical tokens (11.01%).
+- **Modeling.** Unigram counts tokens globally. Bigram and Trigram use sparse successor counts for one- and two-token histories. The smoothed probability is **(c(h, w) + α) / (c(h) + αV)** for history *h*, target *w*, and prediction vocabulary size *V*. A zero-count history with positive alpha yields a uniform distribution. Probability ties use ascending token ID. [N-gram background](https://web.stanford.edu/~jurafsky/slp3/3.pdf)
+- **Evaluation.** Teacher forcing provides the observed history. Perplexity is the exponential of the mean negative log probability of the reference tokens. The validation rule minimized equally weighted mean negative log likelihood across orders for α in {0.0001, 0.001, 0.01, 0.1, 1}. [Validation sweep](results/validation_sweep.csv) · [Sensitivity figure](results/figures/02_smoothing_sensitivity.png)
+
+<details>
+<summary>Token-to-ID examples</summary>
+
+| Input | Tokens | Target IDs including EOS |
+| --- | --- | --- |
+| `I can't go.` | `I ca n't go .` | `1532 3972 6931 5689 51 2` |
+| `The quokka danced.` | `The quokka danced .` | `2889 0 0 51 2` |
+| `Well-known dogs bark.` | `Well - known dogs bark .` | `3109 44 6377 4907 0 51 2` |
+
+</details>
 
 ## Vocabulary Reconstruction and Privacy
 
@@ -81,24 +105,6 @@ python -B -m streamlit run app.py
 ```
 
 The evaluation replay writes to `.repro/results/`. The original evaluation tables remain in `results/`. The count fits use deterministic data and token order. [Verified commands and hashes](reports/reproducibility.md)
-
-## Dataset and methods
-
-- **Tokenization.** The CoNLL-U reader keeps case and punctuation from integer-ID `FORM` rows. It skips range rows and decimal empty nodes. Training retains the first exact copy of each token sequence. Primary evaluation screens for repeats and cross-split matches using known document IDs, exact token sequences, and normalized text before UNK mapping. The primary train, validation, and test sets contain 11,712, 1,870, and 1,898 sentences, respectively. [Data attribution](DATA_ATTRIBUTION.md) · [CoNLL-U format](https://universaldependencies.org/format.html)
-- **Vocabulary.** IDs 0, 1, and 2 represent `<UNK>`, `<BOS>`, and `<EOS>`. Remaining IDs follow Unicode sort order. Each sentence adds one EOS target. BOS provides left context, and the prediction vocabulary excludes it. Primary validation has 2,731 unknowns among 24,807 lexical tokens (11.01%).
-- **Modeling.** Unigram counts tokens globally. Bigram and Trigram use sparse successor counts for one- and two-token histories. The smoothed probability is **(c(h, w) + α) / (c(h) + αV)** for history *h*, target *w*, and prediction vocabulary size *V*. A zero-count history with positive alpha yields a uniform distribution. Probability ties use ascending token ID. [N-gram background](https://web.stanford.edu/~jurafsky/slp3/3.pdf)
-- **Evaluation.** Teacher forcing provides the observed history. Perplexity is the exponential of the mean negative log probability of the reference tokens. The validation rule minimized equally weighted mean negative log likelihood across orders for α in {0.0001, 0.001, 0.01, 0.1, 1}. [Validation sweep](results/validation_sweep.csv) · [Sensitivity figure](results/figures/02_smoothing_sensitivity.png)
-
-<details>
-<summary>Token-to-ID examples</summary>
-
-| Input | Tokens | Target IDs including EOS |
-| --- | --- | --- |
-| `I can't go.` | `I ca n't go .` | `1532 3972 6931 5689 51 2` |
-| `The quokka danced.` | `The quokka danced .` | `2889 0 0 51 2` |
-| `Well-known dogs bark.` | `Well - known dogs bark .` | `3109 44 6377 4907 0 51 2` |
-
-</details>
 
 ## Repository layout
 

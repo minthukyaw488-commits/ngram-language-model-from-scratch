@@ -676,3 +676,9 @@ Codex verified the README workflow with a fresh Python 3.12 environment. The pin
 The student selected Braindecode as a reference for repository presentation. Codex reorganized the README around an overview, navigation, measured results, the interactive demo, reproducibility, and source locations. Badges identify the Python version, dataset release, and verified unit test results. Both reproduction command blocks retain the Stage 11.3 commands. Existing source, assets, frozen results, and repository paths provide the linked material.
 
 Codex added a separate contributor guide covering issue reports, local testing, frozen experiment records, and the publication privacy policy. The README links to the guide.
+
+## README visual sections
+
+The student chose separate Interactive demo, Results, and Dataset and methods sections and supplied the Gemini workflow illustration. Codex arranged the three sections and added captions and image descriptions. The Results section displays the existing primary test chart. The README credits the Gemini illustration and keeps both reproduction command blocks identical.
+
+The student approved a tighter frame for the local demo screenshot. Codex exported the approved crop as `assets/demo-readme.png` and linked it in the Interactive demo section. The frame retains the input, all three prediction tables, and the frozen test results.
